@@ -25,14 +25,28 @@ def view_items():
             print(f"Quantity: {item['quantity']}")
             print("-------------------")
 
+def search_item():
+    search_name = input("Enter item name to search: ")
+
+    for item in items:
+        if item["name"].lower() == search_name.lower():
+            print(f"Name: {item['name']}")
+            print(f"Price: {item['price']}")
+            print(f"Quantity: {item['quantity']}")
+            return
+
+    print("Not found")
+
 
 while True:
-    choice = input("1-Add  2-View  0-Exit: ")
+    choice = input("1-Add  2-View  3-Search  0-Exit: ")
 
     if choice == "1":
         add_item()
     elif choice == "2":
         view_items()
+    elif choice == "3":
+        search_item()
     elif choice == "0":
         print("Exiting program...")
         break
